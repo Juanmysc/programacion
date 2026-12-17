@@ -1,26 +1,27 @@
 package doc.Programa;
-
-import java.util.ArrayList;
-import java.util.List;
-
 public class Helper {
-    public static int numeroCaracteres (String frase){
+    public static int obtenerNumeroCaracteres (String frase){
         return frase.length();
     }
-    public static int numeroVocales (String frase){
+    public static int obtenerNumeroVocales (String frase){
         int contador = 0;
         for (int i = 0; i < frase.length(); i++) {
             String caracter = frase.charAt(i) + "";
-            if (caracter.matches(regex:"[aeiouáéíóúü]"))
+            if (caracter.matches("[aeiouáéíóúü]"))
             contador++;
         }
         return contador;
         }
-    public int obtenerNumeroConsonantesCadena(String frase){
+    public static int obtenerNumeroConsonantes(String frase){
+    String fraseLimpia = frase.replaceAll("[\\W\\d_]","");
+    int nVocales =obtenerNumeroVocales(fraseLimpia);
 
 
-        return 0;
+        return fraseLimpia.length() - nVocales;
     }
+    public static boolean continenPalabra (String frase, String palabra){
+    return frase.contains(palabra);
 
+    }
     }
 
