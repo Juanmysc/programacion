@@ -18,6 +18,7 @@ public class Main{
         System.out.printf("%nEl numero de consonantes en la frase es: %d", nConsonantes);
         System.out.println("Dime una palabra que quieras comprobar si esta en la frase: ");
         String palabra = sc.nextLine().toLowerCase();
+        sc.close();
         String mensaje = Helper.continenPalabra(frase, palabra)? "SI, contiene la palabra" : "No, no contiene la palabra" ;
         System.out.println(mensaje);
     }
